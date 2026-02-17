@@ -61,7 +61,7 @@ def connect_4_made(board : List, starting_row : int, starting_col : int) -> bool
         if starting_row - i >= 0 and starting_col - i >= 0 and board[starting_row - i][starting_col - i] == starting_player_value:
             longest_top_left_sequence += 1
     
-    longest_diagonal_consecutive_sequence = max(longest_top_left_sequence + longest_bottom_right_sequence, longest_top_right_sequence + longest_bottom_left_sequence)
+    longest_diagonal_consecutive_sequence = 1 + max(longest_top_left_sequence + longest_bottom_right_sequence, longest_top_right_sequence + longest_bottom_left_sequence)
 
     print(f"Longest horizontal {longest_horizontal_consuecutive_sequence}")
     print(f"Longest vertical {longest_vertical_consuecutive_sequence}")
