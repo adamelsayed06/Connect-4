@@ -39,15 +39,30 @@ def connect_4_made(board : List, starting_row : int, starting_col : int) -> bool
 
     for i in range(4):
         if starting_row + i < rows and board[starting_row + i][starting_col] == starting_player_value:
-            longest_top_sequence += 1
+            longest_bottom_sequence += 1
         
         if starting_row - i >= 0 and board[starting_row - i][starting_col] == starting_player_value:
-            longest_bottom_sequence += 1
+            longest_top_sequence += 1
         
     longest_vertical_consuecutive_sequence = longest_bottom_sequence + longest_top_sequence + 1
 
+    longest_top_right_sequence = 0
+    longest_bottom_right_sequence = 0
+    longest_top_left_sequence = 0
+    longest_bottom_left_sequence = 0
 
+    for i in range(4):
+        if starting_row + i < rows and starting_col + i < cols and board[starting_row + i][starting_col + i] == starting_player_value:
+            longest_bottom_right_sequence += 1
+        if starting_row - i >= 0 and starting_col + i < cols and board[starting_row - i][starting_col + i] == starting_player_value:
+            longest_top_right_sequence += 1
+        if starting_row + i < rows and starting_col - i >= 0 and board[starting_row + i][starting_col - i] == starting_player_value:
+            longest_bottom_left_sequence += 1
+        if starting_row - i >= 0 and starting_col - i >= 0 and board[starting_row - i][starting_col - i] == starting_player_value:
+            longest_top_left_sequence += 1
     
+    longest_diagonal_consecutive_sequence = max(longest_top_left_sequence + longest_bottom_right_sequence, longest_top_right_sequence + longest_bottom_left_sequence)
+
     if max(longest_diagonal_consecutive_sequence, max(longest_horizontal_consuecutive_sequence, longest_vertical_consuecutive_sequence)) >= 4:
         return True
     
