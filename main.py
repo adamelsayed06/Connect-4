@@ -6,6 +6,40 @@ Two players - Red and Yellow
 
 Time to Complete: 
 '''
+from typing import List
+
+def connect_4_made(board : List, starting_row : int, starting_col : int) -> bool:
+    longest_horizontal_consuecutive_sequence = 0
+    longest_vertical_consuecutive_sequence = 0
+    longest_diagonal_consecutive_sequence = 0
+
+    starting_player_value = board[starting_row][starting_col]
+
+    rows = len(board)
+    cols = len(board[0])
+
+    # we're given starting node
+    # we can check from starting node + 1
+    # check from satrting node - 1
+
+    longest_right_sequence = 0
+    longest_left_sequence = 0
+
+    for i in range(4):
+        if starting_col + i < cols and board[starting_row][starting_col + i] == starting_player_value:
+            longest_right_sequence += 1
+        
+        if starting_col - i < cols and board[starting_row][starting_col - i] == starting_player_value:
+            longest_left_sequence += 1
+
+    longest_horizontal_consuecutive_sequence = longest_left_sequence + longest_right_sequence + 1
+
+    
+    if max(longest_diagonal_consecutive_sequence, max(longest_horizontal_consuecutive_sequence, longest_vertical_consuecutive_sequence)) >= 4:
+        return True
+    
+    return False
+
 
 def main():
     # RED goes first, red = 1, yellow = 2
