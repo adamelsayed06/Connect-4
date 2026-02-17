@@ -110,7 +110,7 @@ def main():
         print(board)
 
         if connect_4_made(board, row_placed, column_placed):
-            if board[row][column_placed] == 1:
+            if board[row_placed][column_placed] == 1:
                 print("PLAYER 1 WINS")
                 break
             else:
